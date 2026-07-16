@@ -1,6 +1,9 @@
 const express = require('express');
 const router = express.Router();
-const userController = require('../controllers/users_controller.js')
-router.get('/',userController.profile);
-
+const usersController = require('../controllers/users_controller.js')
+router.get('/profile',usersController.profile);
+router.get('/sign-up', usersController.signUp);
+router.get('/sign-in', usersController.signIn);
+//router.get('/create', usersController.create);
+router.post("/create", usersController.create);
 module.exports = router;
