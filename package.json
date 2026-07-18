@@ -11,13 +11,20 @@
   "main": "index.js",
   "scripts": {
     "start": "nodemon index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+     "sass": "sass assets/scss:assets/css",
+  "sass:watch": "sass --watch assets/scss:assets/css"
   },
   "dependencies": {
+    "connect-mongo": "^6.0.0",
     "cookie-parser": "^1.4.7",
     "ejs": "^6.0.1",
     "express": "^5.2.1",
     "express-ejs-layouts": "^2.5.1",
-    "mongoose": "^9.7.4"
+    "express-session": "^1.19.0",
+    "mongoose": "^9.7.4",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "sass": "^1.101.0"
   }
 }
