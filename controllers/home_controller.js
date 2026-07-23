@@ -1,8 +1,23 @@
-module.exports.home= function (req,res) {
-   //  return res.end('<h1>Express is up for Codeial!</h1>')
-   console.log(req.cookies);
-   res.cookie('user_id',25);
-  res.render('home',{
-    title : "Home"
-  })
-}
+const Post = require("../models/post");
+const User = require("../models/user.js");
+module.exports.home = async function (req, res) {
+  try {
+    const posts = await Post.find({})
+      .populate("user")
+      .populate({
+        path: "comments",
+        populate: {
+          path: "user",
+        },
+      });
+  const users = await User.find({});
+    return res.render("home", {
+      title: "Home",
+      posts: posts,
+      all_users : users
+    });
+  } catch (err) {
+    console.log("Error in finding post", err);
+    return res.redirect("/");
+  }
+};

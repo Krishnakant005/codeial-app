@@ -1,8 +1,44 @@
-<h1>Codeial/<%= title%></h1>
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/post.css">
+<link rel="stylesheet" href="/css/comment.css">
+<div id="home-container">
+<h1>Codeial/<%= title %>
+</h1>
+
 <section id="feed-posts">
     <h4>Posts</h4>
-    <form action="" id="new-post-form" method="POST">
-        <textarea type="text" name="content" cols="30" rows="3" placeholder="What's on your mind?" required></textarea>
-        <input type="submit" value="Post">
-    </form>
+
+    <% if (locals.user) { %>
+        <form action="/posts/create" id="new-post-form" method="POST">
+            <textarea name="content" cols="30" rows="3" placeholder="What's on your mind?" required></textarea>
+            <input type="submit" value="Post">
+        </form>
+        <% } %>
+
+            <div id="posts-list-container">
+                <ul>
+                    <% for (let post of posts) { %>
+                        <%- include('_post', { post: post }) %>
+                            <% } %>
+                </ul>
+            </div>
 </section>
+
+<section id ="users-list">
+    <h4>Users</h4>
+
+    <div id="users-list-container">
+        <ul>
+            <% for (let user of all_users) { %>
+                <li>
+                    <p>
+                        <a href="/users/profile/<%= user.id %>">
+                            <%= user.name %>
+                        </a>
+                    </p>
+                </li>
+                <% } %>
+        </ul>
+    </div>
+</section>
+</div>

@@ -1,9 +1,28 @@
 const User = require('../models/user.js')
-module.exports.profile = function(req,res){
+module.exports.profile = async function(req,res){
   //  res.end('<h1>User Profile</h1>')
+    const profile_user = await User.findById(req.params.id);
   return res.render('user_profile',{
-      title : "profile"
+      title : "profile",
+      profile_user : profile_user
   })
+};
+module.exports.update = async function (req, res) {
+  try {
+    if (req.user.id !== req.params.id) {
+      return res.status(403).send("Forbidden");
+    }
+
+    await User.findByIdAndUpdate(req.params.id, {
+      name: req.body.name,
+      email: req.body.email,
+    });
+
+    return res.redirect(req.get("Referrer") || "/");
+  } catch (err) {
+    console.log("Error in updating profile", err);
+    return res.redirect("/");
+  }
 };
 // render the sign up page
 module.exports.signUp= function(req,res){
@@ -39,10 +58,10 @@ module.exports.signIn= function(req,res){
       });
       return res.redirect('/users/sign-in');
     }
-    return res.redirect('back');
+   return res.redirect(req.get("Referrer") || "/");
   }catch(err){
       console.log('Error', err);
-      return res.redirect('back');
+      return res.redirect(req.get("Referrer") || "/");
   }   
  }
   module.exports.createSesson= function(req,res){

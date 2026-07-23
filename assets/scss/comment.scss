@@ -1,0 +1,37 @@
+.comment-card {
+    list-style: none;
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e5e5e5;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.comment-author {
+    font-size: 14px;
+    color: #333;
+}
+
+.delete-comment {
+    text-decoration: none;
+    color: #dc3545;
+    font-size: 13px;
+    font-weight: 500;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.comment-content {
+    color: #555;
+    line-height: 1.5;
+    word-break: break-word;
+}

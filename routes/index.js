@@ -5,5 +5,7 @@ router.get('/',homeController.home);
 //for any further routes access from here
 // router.use('/routerName', require('./routerfile'))
 router.use("/users", require('./users'));
+router.use("/posts", require('./posts.js'));
+router.use("/comments",require('./comment.js'));
  console.log("router is running");
 module.exports= router;

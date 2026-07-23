@@ -1,0 +1,21 @@
+<li id="comment-<%= comment._id %>">
+
+    <p>
+
+        <% if ( locals.user && (locals.user.id==comment.user.id || locals.user.id==post.user.id) ) { %>
+
+            <a href="/comments/destroy/<%= comment._id %>">
+                Delete
+            </a>
+
+            <% } %>
+
+                <%= comment.content %>
+
+    </p>
+
+    <small>
+        <%= comment.user.name %>
+    </small>
+
+</li>

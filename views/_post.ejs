@@ -1,0 +1,69 @@
+<li class="post-card" id="post-<%= post._id %>">
+
+    <div class="post-header">
+
+        <div class="post-author">
+            <strong>
+                <%= post.user.name %>
+            </strong>
+        </div>
+
+        <% if (locals.user && locals.user.id===post.user.id) { %>
+            <a class="delete-post" href="/posts/destroy/<%= post._id %>">
+                Delete
+            </a>
+            <% } %>
+
+    </div>
+
+    <div class="post-content">
+        <%= post.content %>
+    </div>
+
+    <div class="post-actions">
+
+        <span class="likes">
+            ❤️ <span id="likes-count-<%= post._id %>">
+                <%= post.likes.length %>
+            </span>
+        </span>
+
+        <button class="like-button" data-post-id="<%= post._id %>">
+            Like
+        </button>
+
+    </div>
+
+    <div class="post-comments">
+
+        <% if (locals.user) { %>
+
+            <form action="/comments/create" method="POST" class="new-comment-form">
+
+                <input type="hidden" name="post" value="<%= post._id %>">
+
+                <textarea name="content" rows="2" placeholder="Write a comment..." required></textarea>
+
+                <input type="submit" value="Comment">
+
+            </form>
+
+            <% } %>
+
+                <div class="post-comments-list">
+
+                    <ul id="post-comments-<%= post._id %>">
+
+                        <% for (let comment of post.comments) { %>
+
+                            <%- include('_comment', { comment: comment, post: post }) %>
+
+                                <% } %>
+
+                    </ul>
+
+                </div>
+
+    </div>
+
+</li>
