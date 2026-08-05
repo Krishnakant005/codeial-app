@@ -1,21 +1,57 @@
 <html>
 
 <head>
-    <title>
-        <%= title%>
-    </title>
-    <link rel="stylesheet" href="/css/layouts.css">
-    <link rel="stylesheet" href="/css/header.css">
-    <link rel="stylesheet" href="/css/footer.css">
-    <%- style%>
+  <title>
+    <%= title %>
+  </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/noty/3.1.4/noty.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="/css/layouts.css">
+  <link rel="stylesheet" href="/css/header.css">
+  <link rel="stylesheet" href="/css/footer.css">
+
+  <%- style %>
 </head>
 
 <body>
-    <%- include('_header');%>
-      <main id="layout-main">
-        <%- body %>
-      </main>
-        <%- include('_footer');%>
+
+  <%- include('_header'); %>
+
+            <main id="layout-main">
+              <%- body %>
+            </main>
+
+  <%- include('_footer'); %>
+<script src="/js/toggle_likes.js"></script>
+<script src="/js/home_post_comments.js"></script>
+<script src="/js/home_posts.js"></script>
+<script src="/js/user_profile.js"></script>
+   
+<script>
+    <% if (flash.success && flash.success.length > 0) { %>
+    new Noty({
+      theme: 'relax',
+      type: 'success',
+      text: '<%= flash.success[0] %>',
+      layout: 'topRight',
+      timeout: 3000,
+      progressBar: true
+    }).show();
+    <% } %>
+
+    <% if (flash.error && flash.error.length > 0) { %>
+    new Noty({
+      theme: 'relax',
+      type: 'error',
+      text: '<%= flash.error[0] %>',
+      layout: 'topRight',
+      timeout: 3000,
+      progressBar: true
+    }).show();
+    <% } %>
+</script>
+
 </body>
 
 </html>

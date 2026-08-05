@@ -1,4 +1,5 @@
 //import router from './routes/index.js'
+const env = require("dotenv").config();
 const express = require('express');
 const router = require("./routes");
 const cookieParser= require('cookie-parser');
@@ -10,7 +11,11 @@ const db= require('./config/mongoose.js');
 const session = require('express-session');
 const passport = require('passport');
 const passportLocal=require('./config/passport-local-strategy.js');
+const passportJWT = require('./config/passport-jwt-strategy.js');
+const passportGoogle =require('./config/passport-google-oauth2-strategy.js');
 const {MongoStore}= require("connect-mongo");
+const flash = require('connect-flash');
+const customerMware= require('./config/middleware.js');
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
@@ -21,7 +26,7 @@ app.use(expressLayouts);
 app.set('layout extractStyles',true);
 app.set('layout extractScripts',true);
 app.use(express.static('./assets'));
- 
+app.use('/uploads',express.static(__dirname + '/uploads'));
 
 //set of view engine
 app.set('view engine', 'ejs');
@@ -46,6 +51,8 @@ app.use(passport.initialize());
 app.use(passport.session());
 app.use(passport.setAuthenticatedUser);
 //use express router
+app.use(flash());
+app.use(customerMware.setFlash);
 app.use('/',router);
 app.listen(port, function(err){
      if (err) {

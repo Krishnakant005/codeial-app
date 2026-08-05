@@ -7,5 +7,7 @@ router.get('/',homeController.home);
 router.use("/users", require('./users'));
 router.use("/posts", require('./posts.js'));
 router.use("/comments",require('./comment.js'));
+router.use("/likes",require('./likes.js'));
+router.use('/api', require('./api'));
  console.log("router is running");
 module.exports= router;

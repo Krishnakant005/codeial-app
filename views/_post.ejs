@@ -22,15 +22,20 @@
 
     <div class="post-actions">
 
-        <span class="likes">
-            ❤️ <span id="likes-count-<%= post._id %>">
-                <%= post.likes.length %>
-            </span>
-        </span>
+        <% if (locals.user) { %>
 
-        <button class="like-button" data-post-id="<%= post._id %>">
-            Like
-        </button>
+            <a href="/likes/toggle?id=<%= post._id %>&type=Post" class="toggle-like-button">
+                ❤️ Like
+            </a>
+
+            <% } %>
+
+                <span class="likes">
+                    Likes :
+                    <span id="likes-count-<%= post._id %>">
+                        <%= post.likes.length %>
+                    </span>
+                </span>
 
     </div>
 
@@ -38,7 +43,8 @@
 
         <% if (locals.user) { %>
 
-            <form action="/comments/create" method="POST" class="new-comment-form">
+            <form id="post-<%= post._id %>-comments-form" action="/comments/create" method="POST"
+                class="new-comment-form">
 
                 <input type="hidden" name="post" value="<%= post._id %>">
 

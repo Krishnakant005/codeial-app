@@ -2,9 +2,9 @@
 
     <p>
 
-        <% if ( locals.user && (locals.user.id==comment.user.id || locals.user.id==post.user.id) ) { %>
+        <% if (locals.user && (locals.user.id==comment.user.id || locals.user.id==post.user.id)) { %>
 
-            <a href="/comments/destroy/<%= comment._id %>">
+            <a class="delete-comment-button" href="/comments/destroy/<%= comment._id %>">
                 Delete
             </a>
 
@@ -17,5 +17,24 @@
     <small>
         <%= comment.user.name %>
     </small>
+
+    <div class="comment-actions">
+
+        <% if (locals.user) { %>
+
+            <a href="/likes/toggle?id=<%= comment._id %>&type=Comment" class="toggle-like-button">
+                ❤️ Like
+            </a>
+
+            <% } %>
+
+                <span class="likes">
+                    ❤️
+                    <span id="likes-count-<%= comment._id %>">
+                        <%= comment.likes.length %>
+                    </span>
+                </span>
+
+    </div>
 
 </li>

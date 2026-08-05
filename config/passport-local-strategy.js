@@ -6,25 +6,25 @@ passport.use(
   new LocalStrategy(
     {
       usernameField: "email",
+      passReqToCallback: true,
     },
-    async function (email, password, done) {
+    async function (req, email, password, done) {
       try {
         const user = await User.findOne({ email });
 
         if (!user || user.password !== password) {
-          console.log("Invalid username/password");
+          req.flash("error", "Invalid username/password");
           return done(null, false);
         }
 
         return done(null, user);
       } catch (err) {
-        console.log("Error in finding user --> Passport");
+        req.flash("error", "Something went wrong");
         return done(err);
       }
     },
   ),
 );
-
 passport.serializeUser(function (user, done) {
   done(null, user.id);
 });

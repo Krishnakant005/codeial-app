@@ -12,18 +12,27 @@
   "scripts": {
     "start": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-     "sass": "sass assets/scss:assets/css",
-  "sass:watch": "sass --watch assets/scss:assets/css"
+    "sass": "sass assets/scss:assets/css",
+    "sass:watch": "sass --watch assets/scss:assets/css"
   },
   "dependencies": {
+    "connect-flash": "^0.1.1",
     "connect-mongo": "^6.0.0",
     "cookie-parser": "^1.4.7",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.4.2",
     "ejs": "^6.0.1",
     "express": "^5.2.1",
     "express-ejs-layouts": "^2.5.1",
     "express-session": "^1.19.0",
+    "jsonwebtoken": "^9.0.3",
+    "kue": "^0.11.6",
     "mongoose": "^9.7.4",
+    "multer": "^2.2.0",
+    "nodemailer": "^9.0.3",
     "passport": "^0.7.0",
+    "passport-google-oauth": "^2.0.0",
+    "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
     "sass": "^1.101.0"
   }
