@@ -2,27 +2,41 @@ const mongoose = require('mongoose');
 const multer = require('multer');
 const path = require('path');
 const AVATAR_PATH = path.join('/uploads/users/avatars');
-const userSchema = new mongoose.Schema({
-    name :{
-    type : String,
-    required :true
-  },
-    email: {
-        type : String,
-        required : true,
-        unique : true
+const userSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
     },
-  password : {
-    type : String,
-      required : true
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+    password: {
+      type: String,
+      required: true,
+    },
+    resetPasswordToken: {
+      type: String,
+    },
+    resetPasswordExpires: {
+      type: Date,
+    },
+    avatar: {
+      type: String,
+    },
+    friendships: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Friendship",
+      },
+    ],
   },
-  avatar : {
-    type : String
-  }
-
-},{
-    timestamps : true
-});
+  {
+    timestamps: true,
+  },
+);
 let storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, path.join(__dirname, "..", AVATAR_PATH));

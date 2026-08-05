@@ -54,6 +54,18 @@
                             <a href="/users/profile/<%= user.id %>">
                                 <%= user.name %>
                             </a>
+
+                            <% if (locals.user) { %>
+
+                                <form action="/friendships/toggle/<%= user._id %>" method="POST" style="display:inline;">
+                                    <% if (friend_ids.includes(user._id.toString())) { %>
+                                        <input type="submit" value="Remove Friend">
+                                        <% } else { %>
+                                            <input type="submit" value="Add Friend">
+                                            <% } %>
+                                </form>
+
+                                <% } %>
                         </p>
                     </li>
 

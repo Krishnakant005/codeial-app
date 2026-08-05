@@ -1,13 +1,37 @@
 const User = require("../models/user.js");
 const fs = require("fs");
 const path = require("path");
+const Friendship = require("../models/friendship.js");
 module.exports.profile = async function (req, res) {
-  //  res.end('<h1>User Profile</h1>')
-  const profile_user = await User.findById(req.params.id);
-  return res.render("user_profile", {
-    title: "profile",
-    profile_user: profile_user,
-  });
+  try {
+    const profile_user = await User.findById(req.params.id);
+
+    let friendship = null;
+
+    if (req.user) {
+      friendship = await Friendship.findOne({
+        $or: [
+          {
+            from_user: req.user._id,
+            to_user: profile_user._id,
+          },
+          {
+            from_user: profile_user._id,
+            to_user: req.user._id,
+          },
+        ],
+      });
+    }
+
+    return res.render("user_profile", {
+      title: "profile",
+      profile_user,
+      friendship,
+    });
+  } catch (err) {
+    console.log(err);
+    return res.redirect("back");
+  }
 };
 module.exports.update = async function (req, res) {
   try {

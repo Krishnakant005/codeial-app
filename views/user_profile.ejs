@@ -1,20 +1,48 @@
-
 <link rel="stylesheet" href="/css/user_profile.css">
 
-<img id="avatar-preview" src="<%= user.avatar %>" alt="<%= user.name %>" class="profile-picture" width="200"
-    height="200">
-<% if(user.id==profile_user.id) { %>
+<img id="avatar-preview" src="<%= profile_user.avatar %>" alt="<%= profile_user.name %>" class="profile-picture"
+    width="200" height="200">
+
+<% if (user.id==profile_user.id) { %>
+
     <form action="/users/update/<%= profile_user.id %>" enctype="multipart/form-data" method="POST">
+
         <input type="text" name="name" value="<%= profile_user.name %>" required>
+
         <input type="email" name="email" value="<%= profile_user.email %>" required>
+
         <input type="file" id="avatar" name="avatar" accept="image/*">
+
         <input type="submit" value="Update Profile">
+
     </form>
+
     <% } else { %>
+
         <p>
+            <strong>Name:</strong>
             <%= profile_user.name %>
         </p>
+
         <p>
+            <strong>Email:</strong>
             <%= profile_user.email %>
         </p>
-        <% } %>
+
+        <% if (friendship) { %>
+
+            <a href="/friendships/toggle/<%= profile_user._id %>">
+                Remove Friend
+            </a>
+
+            <% } else { %>
+
+                <a href="/friendships/toggle/<%= profile_user._id %>">
+                    Add Friend
+                </a>
+
+                <% } %>
+
+                    <% } %>
+
+                        <script src="/js/user_profile.js"></script>
