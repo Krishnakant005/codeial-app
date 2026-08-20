@@ -1,42 +1,46 @@
-console.log("toggle_likes.js loaded");
+console.log("toggle_like.js loaded");
+
 class ToggleLike {
   constructor(toggleElement) {
     this.toggler = toggleElement;
-    this.toggleLike();
+    this.bindEvent();
   }
 
-  toggleLike() {
-    $(this.toggler).click((e) => {
-      e.preventDefault();
+  bindEvent() {
+    const self = this;
 
-      let self = this;
+    $(self.toggler)
+      .off("click")
+      .on("click", function (e) {
+        e.preventDefault();
 
-      $.ajax({
-        type: "POST",
-        url: $(self.toggler).attr("href"),
+        $.ajax({
+          type: "POST",
+          url: $(this).attr("href"),
 
-        success: function (response) {
-          let likesCountElement = $(self.toggler)
-            .siblings(".likes")
-            .find("span")
-            .first();
+          success: function (response) {
+            const likesCountElement = $(self.toggler)
+              .siblings(".likes")
+              .find("span")
+              .first();
 
-          let likesCount = parseInt(likesCountElement.text());
+            let likesCount = parseInt(likesCountElement.text());
 
-          if (response.data.deleted) {
-            likesCount--;
-          } else {
-            likesCount++;
-          }
+            if (response.data.deleted) {
+              likesCount--;
+            } else {
+              likesCount++;
+            }
 
-          likesCountElement.text(likesCount);
-        },
+            likesCountElement.text(likesCount);
+          },
 
-        error: function (err) {
-          console.log(err.responseText);
-        },
+          error: function (err) {
+            console.log(err.responseText);
+          },
+        });
       });
-    });
   }
 }
+
 window.ToggleLike = ToggleLike;

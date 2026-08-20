@@ -3,7 +3,7 @@ const Post = require("../models/post");
 const Like = require('../models/like.js');
 //const commentMailer = require("../mailers/comments_mailer.js");
 const queue = require('../config/kue.js');
-
+console.log("Comment controller called");
 module.exports.create = async function (req, res) {
   try {
     const post = await Post.findById(req.body.post);

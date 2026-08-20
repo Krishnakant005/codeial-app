@@ -1,16 +1,19 @@
-<h1>Sign In</h1>
-<!-- action="/users/sign-in -->
-<form action="/users/create-session" method="POST">
-    <input type="email" name="email" placeholder="Email" required>
-    <input type="password" name="password" placeholder="Password" required>
-    <button type="submit">Sign In</button>
+<div id="sign-in-container">
 
-</form>
+    <h1>Sign In</h1>
 
-<p>
-    <a href="/password/forgot">Forgot password?</a>
-</p>
+    <form action="/users/create-session" method="POST">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Sign In</button>
+    </form>
 
-<p>
-    <a href="/users/auth/google">Google Sign In/Sign up</a>
-</p>
+    <p>
+        <a href="/password/forgot">Forgot password?</a>
+    </p>
+
+    <p>
+        <a href="/users/auth/google">Google Sign In/Sign up</a>
+    </p>
+
+</div>

@@ -1,4 +1,5 @@
 const User = require("../../../models/user");
+const envi = require("../../../config/environment");
 const jwt = require("jsonwebtoken");
 
 module.exports.createSession = async function (req, res) {
@@ -14,7 +15,7 @@ module.exports.createSession = async function (req, res) {
     return res.status(200).json({
       message: "Sign in successful. Please keep your token safe.",
       data: {
-        token: jwt.sign(user.toJSON(), "codeial", {
+        token: jwt.sign(user.toJSON(), envi.JWT_SECRET, {
           expiresIn: "100000",
         }),
       },

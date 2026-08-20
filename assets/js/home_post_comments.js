@@ -1,47 +1,44 @@
 class PostComments {
-  // constructor is used to initialize the instance of the class whenever a new instance is created
   constructor(postId) {
     this.postId = postId;
     this.postContainer = $(`#post-${postId}`);
     this.newCommentForm = $(`#post-${postId}-comments-form`);
 
-    this.createComment(postId);
+    this.createComment();
 
     let self = this;
 
-    // Attach delete functionality to existing comments
+    // Existing comments
     $(".delete-comment-button", this.postContainer).each(function () {
       self.deleteComment($(this));
     });
 
-    // Attach like functionality to existing comments
     $(".toggle-like-button", this.postContainer).each(function () {
       new ToggleLike($(this));
     });
   }
 
-  createComment(postId) {
+  createComment() {
     let pSelf = this;
 
-    this.newCommentForm.submit(function (e) {
+    // Prevent attaching multiple submit handlers
+    this.newCommentForm.off("submit").on("submit", function (e) {
       e.preventDefault();
-
-      let self = this;
 
       $.ajax({
         type: "POST",
         url: "/comments/create",
-        data: $(self).serialize(),
+        data: $(this).serialize(),
 
         success: function (data) {
           let newComment = pSelf.newCommentDom(data.data.comment);
 
-          $(`#post-comments-${postId}`).prepend(newComment);
+          $(`#post-comments-${pSelf.postId}`).prepend(newComment);
 
-          // Enable delete on new comment
+          // Enable delete
           pSelf.deleteComment($(".delete-comment-button", newComment));
 
-          // Enable like on new comment
+          // Enable like
           new ToggleLike($(".toggle-like-button", newComment));
 
           new Noty({
@@ -51,84 +48,87 @@ class PostComments {
             layout: "topRight",
             timeout: 1500,
           }).show();
+
+          $(e.target).trigger("reset");
         },
 
-        error: function (error) {
-          console.log(error.responseText);
+        error: function (err) {
+          console.log(err.responseText);
         },
       });
     });
   }
 
-  // Create comment DOM
   newCommentDom(comment) {
     return $(`
-      <li id="comment-${comment._id}">
+            <li id="comment-${comment._id}">
 
-        <p>
+                <p>
 
-          <small>
-            <a class="delete-comment-button"
-               href="/comments/destroy/${comment._id}">
-              Delete
-            </a>
-          </small>
+                    <small>
+                        <a class="delete-comment-button"
+                           href="/comments/destroy/${comment._id}">
+                            Delete
+                        </a>
+                    </small>
 
-          ${comment.content}
+                    ${comment.content}
 
-          <br>
+                    <br>
 
-          <small>
-            ${comment.user.name}
-          </small>
+                    <small>
+                        ${comment.user.name}
+                    </small>
 
-        </p>
+                </p>
 
-        <div class="comment-actions">
+                <div class="comment-actions">
 
-          <span class="likes">
-            ❤️
-            <span id="likes-count-${comment._id}">
-              0
-            </span>
-          </span>
+                    <span class="likes">
+                        ❤️
+                        <span id="likes-count-${comment._id}">
+                            0
+                        </span>
+                    </span>
 
-          <a
-            class="toggle-like-button"
-            href="/likes/toggle?id=${comment._id}&type=Comment">
-            Like
-          </a>
+                    <a
+                        class="toggle-like-button"
+                        href="/likes/toggle?id=${comment._id}&type=Comment">
+                        Like
+                    </a>
 
-        </div>
+                </div>
 
-      </li>
-    `);
+            </li>
+        `);
   }
 
   deleteComment(deleteLink) {
-    $(deleteLink).click(function (e) {
-      e.preventDefault();
+    $(deleteLink)
+      .off("click")
+      .on("click", function (e) {
+        e.preventDefault();
 
-      $.ajax({
-        type: "GET",
-        url: $(deleteLink).prop("href"),
+        $.ajax({
+          type: "GET",
+          url: $(this).prop("href"),
 
-        success: function (data) {
-          $(`#comment-${data.data.comment_id}`).remove();
+          success: function (data) {
+            $(`#comment-${data.data.comment_id}`).remove();
 
-          new Noty({
-            theme: "relax",
-            text: "Comment Deleted",
-            type: "success",
-            layout: "topRight",
-            timeout: 1500,
-          }).show();
-        },
+            new Noty({
+              theme: "relax",
+              text: "Comment Deleted!",
+              type: "success",
+              layout: "topRight",
+              timeout: 1500,
+            }).show();
+          },
 
-        error: function (error) {
-          console.log(error.responseText);
-        },
+          error: function (err) {
+            console.log(err.responseText);
+          },
+        });
       });
-    });
   }
 }

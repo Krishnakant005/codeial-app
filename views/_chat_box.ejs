@@ -1,0 +1,29 @@
+<% if(locals.user) { %>
+
+    <div id="chat-toggle">
+        💬 Chat
+    </div>
+
+    <div id="user-chat-box" class="minimized">
+
+        <div id="chat-header">
+            <span>💬 Codeial Chat</span>
+
+            <button id="chat-minimize">
+                &minus;
+            </button>
+        </div>
+
+        <ul id="chat-message-list"></ul>
+
+        <div id="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Type your message...">
+
+            <button id="send-button">
+                Send
+            </button>
+        </div>
+
+    </div>
+
+    <% } %>

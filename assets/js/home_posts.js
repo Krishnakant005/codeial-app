@@ -1,226 +1,167 @@
-// method to submit the form data for new post using AJAX
 {
-  let createPost = function () {
-    let newPostForm = $("#new-post-form");
+  // ===========================
+  // Create Post
+  // ===========================
 
-    newPostForm.submit(function (e) {
+  const createPost = () => {
+    const newPostForm = $("#new-post-form");
+
+    newPostForm.off("submit").on("submit", function (e) {
       e.preventDefault();
 
       $.ajax({
-        type: "post",
+        type: "POST",
         url: "/posts/create",
         data: newPostForm.serialize(),
 
         success: function (data) {
-          let newPost = newPostDom(data.data.post);
+          const post = newPostDom(data.data.post);
 
-          $("#posts-list-container > ul").prepend(newPost);
+          $("#posts-list-container > ul").prepend(post);
 
-          deletePost($(".delete-post", newPost));
+          deletePost($(".delete-post", post));
 
-          // attach ajax comment functionality to the new post
-          createComment($(".new-comment-form", newPost));
-          new ToggleLike($(".toggle-like-button", newPost));
+          // Initialize comments for this post
+          new PostComments(data.data.post._id);
+
+          // Initialize only the post like button
+          new ToggleLike($(".post-actions .toggle-like-button", post));
+
+          newPostForm.trigger("reset");
+
+          new Noty({
+            theme: "relax",
+            text: "Post Published!",
+            type: "success",
+            layout: "topRight",
+            timeout: 1500,
+          }).show();
         },
 
-        error: function (error) {
-          console.log(error.responseText);
+        error: function (err) {
+          console.log(err.responseText);
         },
       });
     });
   };
 
-  // method to create post in DOM
+  // ===========================
+  // Post DOM
+  // ===========================
 
-  let newPostDom = function (post) {
+  const newPostDom = (post) => {
     return $(`
-        <li class="post-card" id="post-${post._id}">
+            <li id="post-${post._id}" class="post">
 
-            <div class="post-header">
+                <div class="post-header">
 
-                <div class="post-author">
-                    <strong>${post.user.name}</strong>
+                    <div class="post-author">
+                        <strong>${post.user.name}</strong>
+                    </div>
+
+                    <a class="delete-post"
+                       href="/posts/destroy/${post._id}">
+                        Delete
+                    </a>
+
                 </div>
 
-                <a class="delete-post" href="/posts/destroy/${post._id}">
-                    Delete
-                </a>
+                <div class="post-content">
+                    ${post.content}
+                </div>
 
-            </div>
+                <div class="post-actions">
 
-            <div class="post-content">
-                ${post.content}
-            </div>
+                    <a
+                        class="toggle-like-button"
+                        href="/likes/toggle?id=${post._id}&type=Post">
+                        ❤️ Like
+                    </a>
 
-           <div class="post-actions">
+                    <span class="likes">
+                        Likes :
+                        <span id="likes-count-${post._id}">
+                            ${post.likes.length}
+                        </span>
+                    </span>
 
-    <a
-        href="/likes/toggle?id=${post._id}&type=Post"
-        class="toggle-like-button">
-        ❤️ Like
-    </a>
+                </div>
 
-    <span class="likes">
-        Likes :
-        <span id="likes-count-${post._id}">
-            ${post.likes.length}
-        </span>
-    </span>
+                <form
+                    id="post-${post._id}-comments-form"
+                    class="new-comment-form"
+                    action="/comments/create"
+                    method="POST">
 
-</div>
-            <div class="post-comments">
-
-                <form action="/comments/create" method="POST" class="new-comment-form">
-
-                    <input type="hidden" name="post" value="${post._id}">
+                    <input
+                        type="hidden"
+                        name="post"
+                        value="${post._id}">
 
                     <textarea
                         name="content"
                         rows="2"
                         placeholder="Write a comment..."
-                        required
-                    ></textarea>
+                        required></textarea>
 
-                    <input type="submit" value="Comment">
+                    <input
+                        type="submit"
+                        value="Comment">
 
                 </form>
 
-                <div class="post-comments-list">
+                <ul id="post-comments-${post._id}"></ul>
 
-                    <ul id="post-comments-${post._id}">
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </li>
-    `);
+            </li>
+        `);
   };
 
-  // delete post
+  // ===========================
+  // Delete Post
+  // ===========================
 
-  let deletePost = function (deleteLink) {
-    $(deleteLink).click(function (e) {
-      e.preventDefault();
+  const deletePost = (deleteLink) => {
+    $(deleteLink)
+      .off("click")
+      .on("click", function (e) {
+        e.preventDefault();
 
-      $.ajax({
-        type: "get",
+        $.ajax({
+          type: "GET",
+          url: $(this).attr("href"),
 
-        url: $(deleteLink).prop("href"),
+          success: function (data) {
+            $(`#post-${data.data.post_id}`).remove();
 
-        success: function (data) {
-          $(`#post-${data.data.post_id}`).remove();
-        },
+            new Noty({
+              theme: "relax",
+              text: "Post Deleted!",
+              type: "success",
+              layout: "topRight",
+              timeout: 1500,
+            }).show();
+          },
 
-        error: function (error) {
-          console.log(error.responseText);
-        },
+          error: function (err) {
+            console.log(err.responseText);
+          },
+        });
       });
-    });
   };
 
   // ===========================
-  // Create Comment
+  // Initialize Existing Posts
   // ===========================
-
-  let createComment = function (commentForm) {
-    $(commentForm).submit(function (e) {
-      e.preventDefault();
-
-      let self = $(this);
-
-      $.ajax({
-        type: "post",
-        url: "/comments/create",
-        data: self.serialize(),
-
-        success: function (data) {
-          let newComment = newCommentDom(data.data.comment);
-
-          $(`#post-comments-${data.data.comment.post}`).prepend(newComment);
-
-          deleteComment($(".delete-comment", newComment));
-        },
-
-        error: function (err) {
-          console.log(err.responseText);
-        },
-      });
-    });
-  };
-
-  // ===========================
-  // Comment DOM
-  // ===========================
-
-  let newCommentDom = function (comment) {
-    return $(`
-      <li id="comment-${comment._id}">
-          <p>
-
-              <small>
-                  <a class="delete-comment"
-                     href="/comments/destroy/${comment._id}">
-                      Delete
-                  </a>
-              </small>
-
-              ${comment.content}
-
-              <br>
-
-              <small>
-                  ${comment.user.name}
-              </small>
-
-          </p>
-      </li>
-    `);
-  };
-
-  // ===========================
-  // Delete Comment
-  // ===========================
-
-  let deleteComment = function (deleteLink) {
-    $(deleteLink).click(function (e) {
-      e.preventDefault();
-
-      $.ajax({
-        type: "get",
-
-        url: $(deleteLink).prop("href"),
-
-        success: function (data) {
-          $(`#comment-${data.data.comment_id}`).remove();
-        },
-
-        error: function (err) {
-          console.log(err.responseText);
-        },
-      });
-    });
-  };
 
   createPost();
 
-  // enable ajax comments for existing posts
-  $(".new-comment-form").each(function () {
-    createComment($(this));
-  });
+  $(".post").each(function () {
+    deletePost($(".delete-post", this));
 
-  // enable ajax delete for existing posts
-  $(".delete-post").each(function () {
-    deletePost($(this));
-  });
+    new ToggleLike($(".post-actions .toggle-like-button", this));
 
-  // enable ajax delete for existing comments
-  $(".delete-comment").each(function () {
-    deleteComment($(this));
-  });
-  $(".toggle-like-button").each(function () {
-    new ToggleLike($(this));
+    const postId = this.id.replace("post-", "");
+
+    new PostComments(postId);
   });
 }

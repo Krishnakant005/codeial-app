@@ -2,6 +2,8 @@
   display: flex;
   gap: 30px;
   max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
   margin: 20px auto;
   padding: 20px;
   align-items: flex-start;
@@ -64,6 +66,10 @@
 }
 #users-list-container a:hover {
   color: #0d6efd;
+}
+#users-list-container #sign-in-container {
+  max-width: 500px;
+  margin: 40px auto;
 }
 
 /*# sourceMappingURL=home.css.map */

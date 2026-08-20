@@ -11,6 +11,8 @@
   "main": "index.js",
   "scripts": {
     "start": "nodemon index.js",
+    "dev": "nodemon index.js",
+    "prod_start": "cross-env CODEIAL_ENVIRONMENT=production node index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "sass": "sass assets/scss:assets/css",
     "sass:watch": "sass --watch assets/scss:assets/css"
@@ -19,21 +21,35 @@
     "connect-flash": "^0.1.1",
     "connect-mongo": "^6.0.0",
     "cookie-parser": "^1.4.7",
+    "cross-env": "^10.1.0",
     "crypto": "^1.0.1",
-    "dotenv": "^17.4.2",
+    "del": "^6.1.1",
+    "dotenv": "^16.4.5",
     "ejs": "^6.0.1",
     "express": "^5.2.1",
     "express-ejs-layouts": "^2.5.1",
     "express-session": "^1.19.0",
+    "gulp-cssnano": "^2.1.3",
+    "gulp-rev": "^10.0.0",
+    "gulp-sass": "^6.0.1",
     "jsonwebtoken": "^9.0.3",
     "kue": "^0.11.6",
     "mongoose": "^9.7.4",
+    "morgan": "^1.11.0",
     "multer": "^2.2.0",
     "nodemailer": "^9.0.3",
     "passport": "^0.7.0",
     "passport-google-oauth": "^2.0.0",
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
-    "sass": "^1.101.0"
+    "rotating-file-stream": "^3.2.9",
+    "sass": "^1.101.0",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-imagemin": "^7.1.0",
+    "gulp-uglify-es": "^3.0.0",
+    "merge-stream": "^2.0.0"
   }
 }

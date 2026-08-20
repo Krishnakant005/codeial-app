@@ -1,0 +1,1 @@
+let avatarInput=document.getElementById("avatar"),avatarPreview=document.getElementById("avatar-preview");avatarInput&&avatarPreview&&avatarInput.addEventListener("change",function(){let a=this.files[0];if(a){let e=new FileReader;e.onload=function(a){avatarPreview.src=a.target.result},e.readAsDataURL(a)}});
