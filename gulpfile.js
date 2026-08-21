@@ -7,9 +7,7 @@ const uglify = require("gulp-uglify-es").default;
 const imagemin = require("gulp-imagemin");
 const del = require("del");
 
-// =========================
 // DEVELOPMENT
-// =========================
 
 gulp.task("css", function () {
   return gulp
@@ -36,9 +34,7 @@ gulp.task("images", function () {
     .pipe(gulp.dest("./public/assets/images"));
 });
 
-// =========================
 // PRODUCTION - CSS
-// =========================
 
 gulp.task("prod:css", function () {
   return gulp
@@ -57,9 +53,7 @@ gulp.task("prod:css", function () {
     .pipe(gulp.dest("./"));
 });
 
-// =========================
 // PRODUCTION - JS
-// =========================
 
 gulp.task("prod:js", function () {
   return gulp
@@ -77,9 +71,7 @@ gulp.task("prod:js", function () {
     .pipe(gulp.dest("./"));
 });
 
-// =========================
 // PRODUCTION - IMAGES
-// =========================
 
 gulp.task("prod:images", function () {
   return gulp
@@ -97,26 +89,20 @@ gulp.task("prod:images", function () {
     .pipe(gulp.dest("./"));
 });
 
-// =========================
 // CLEAN
-// =========================
 
 gulp.task("clean:assets", function () {
   return del(["./public/assets", "./rev-manifest.json"]);
 });
 
-// =========================
 // DEVELOPMENT
-// =========================
 
 gulp.task(
   "dev",
   gulp.series("clean:assets", gulp.parallel("css", "js", "images")),
 );
 
-// =========================
 // PRODUCTION
-// =========================
 
 gulp.task(
   "build",
