@@ -60,7 +60,7 @@ app.use(
       maxAge: 1000 * 60 * 100,
     },
     store: MongoStore.create({
-      mongoUrl: "mongodb://127.0.0.1:27017/codeial_development",
+      mongoUrl: process.env.CODEIAL_DB,
       autoRemove: "disabled",
     }),
   }),

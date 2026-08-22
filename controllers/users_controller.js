@@ -81,7 +81,7 @@ module.exports.signIn = function (req, res) {
   if (req.isAuthenticated()) {
     return res.redirect(`/users/profile/${req.user.id}`);
   }
-  return res.render("user_sign_In", {
+  return res.render("user_sign_in", {
     title: " codeial | Sign In",
   });
 };
