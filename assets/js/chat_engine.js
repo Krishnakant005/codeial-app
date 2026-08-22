@@ -8,7 +8,8 @@ class ChatEngine {
     this.messageInput = $("#chat-input");
     this.sendButton = $("#send-button");
 
-    this.socket = io.connect("http://localhost:5000");
+    
+    this.socket = io();
 
     // UI events
     this.chatUIHandler();
